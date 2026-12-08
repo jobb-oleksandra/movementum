@@ -101,3 +101,383 @@
 	color: var(--ink-mauve, #77565d);
 	text-underline-offset: 3px;
 }
+
+/* Detaljert program lørdag/søndag (08.12.2026).
+   Desktop: ingress over i to kolonner, lørdag og søndag side om side under,
+   så venstre side ikke blir tom. Hver post er én kompakt linje; poster med
+   mer tekst åpnes med «+» som spørsmål og svar lenger ned. */
+@media (min-width: 1021px) {
+	.retreat-page .retreat-program-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		row-gap: clamp(40px, 4vw, 56px);
+	}
+	.retreat-page .retreat-program-intro {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+		column-gap: clamp(45px, 7vw, 110px);
+		align-items: end;
+	}
+	.retreat-page .retreat-program-intro > .eyebrow,
+	.retreat-page .retreat-program-intro > h2 {
+		grid-column: 1;
+	}
+	.retreat-page .retreat-program-intro > h2 {
+		margin-bottom: 0;
+	}
+	.retreat-page .retreat-program-intro > p:not(.eyebrow),
+	.retreat-page .retreat-program-intro > .text-link {
+		grid-column: 2;
+	}
+	.retreat-page .retreat-program-intro > p:not(.eyebrow) {
+		grid-row: 1 / span 2;
+		align-self: end;
+		margin: 0;
+	}
+	.retreat-page .retreat-program-intro > .text-link {
+		grid-row: 3;
+		justify-self: start;
+	}
+	.retreat-page .retreat-program-days,
+	.retreat-page .retreat-program-tabs {
+		grid-column: 1 / -1;
+	}
+	.retreat-page .retreat-program-days:not(.is-tabbed) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: clamp(40px, 5vw, 80px);
+		border-top: 0;
+	}
+	.retreat-page .retreat-program-day {
+		border-top: 1px solid var(--line);
+	}
+}
+.retreat-page .retreat-agenda {
+	list-style: none;
+	margin: 20px 0 0;
+	padding: 0;
+}
+.retreat-page .agenda-item {
+	border-top: 1px solid var(--line);
+}
+.retreat-page .agenda-row {
+	display: grid;
+	grid-template-columns: 6.6em minmax(0, 1fr);
+	gap: 16px;
+	align-items: baseline;
+	padding: 11px 0;
+}
+.retreat-page .agenda-time {
+	font-size: var(--type-label);
+	letter-spacing: 0.06em;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-clay);
+	white-space: nowrap;
+}
+.retreat-page .agenda-text {
+	display: block;
+	min-width: 0;
+}
+.retreat-page .agenda-title {
+	display: block;
+	font-size: var(--type-copy);
+	line-height: 1.45;
+	color: var(--ink-deep);
+}
+.retreat-page .agenda-meta {
+	display: block;
+	margin-top: 2px;
+	font-size: var(--type-small);
+	line-height: 1.5;
+	color: var(--brown-soft);
+}
+/* Poster med mer tekst: hele linjen er klikkbar, med «+» til høyre. */
+.retreat-page .agenda-item details > summary {
+	position: relative;
+	padding-right: 32px;
+	cursor: pointer;
+	list-style: none;
+}
+.retreat-page .agenda-item details > summary::-webkit-details-marker {
+	display: none;
+}
+.retreat-page .agenda-item details > summary::after {
+	content: "+";
+	position: absolute;
+	right: 4px;
+	top: 9px;
+	font-size: 20px;
+	line-height: 1;
+	color: var(--brown-soft);
+	transition:
+		transform 280ms cubic-bezier(0.22, 0.75, 0.22, 1),
+		color 280ms ease;
+}
+.retreat-page .agenda-item details[open] > summary::after {
+	transform: rotate(45deg);
+	color: var(--ink-mauve);
+}
+.retreat-page .agenda-item details > summary:hover .agenda-title {
+	color: var(--ink-mauve);
+}
+.retreat-page .agenda-item details > summary:focus-visible {
+	outline: 2px solid var(--pink-dark, #986972);
+	outline-offset: 2px;
+}
+.retreat-page .agenda-more {
+	padding: 0 32px 14px calc(6.6em + 16px);
+}
+.retreat-page .retreat-program-day .agenda-more p,
+.retreat-page .agenda-more li {
+	margin: 0 0 8px;
+	font-size: var(--type-small);
+	line-height: 1.7;
+	color: var(--brown-soft);
+}
+.retreat-page .agenda-more ul {
+	margin: 0 0 8px;
+	padding-left: 1.1em;
+}
+.retreat-page .agenda-more li {
+	margin: 0;
+}
+.retreat-page .retreat-agenda + .retreat-day-note {
+	margin-top: 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--line);
+}
+@media (max-width: 479px) {
+	/* Telefon: tiden over tittelen, så teksten får hele bredden. */
+	.retreat-page .agenda-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2px;
+	}
+	.retreat-page .agenda-item details > summary::after {
+		top: 12px;
+	}
+	.retreat-page .agenda-more {
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
+
+/* Faner «Lørdag | Søndag» (js/retreat-program-tabs.js). */
+.retreat-page .retreat-program-tabs {
+	display: flex;
+	gap: clamp(24px, 4vw, 48px);
+	border-bottom: 1px solid var(--line);
+}
+.retreat-page .retreat-program-tab {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 0 12px;
+	margin-bottom: -1px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	cursor: pointer;
+	font: 400 clamp(20px, 1.8vw, 26px) / 1.2 var(--font);
+	color: var(--brown-soft);
+	transition:
+		color 0.25s ease,
+		border-color 0.25s ease;
+}
+.retreat-page .retreat-program-tab-date {
+	font-size: var(--type-label);
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+	color: var(--ink-clay);
+}
+.retreat-page .retreat-program-tab:hover {
+	color: var(--ink-deep);
+}
+.retreat-page .retreat-program-tab[aria-selected="true"] {
+	color: var(--ink-deep);
+	border-bottom-color: var(--ink-mauve);
+}
+.retreat-page .retreat-program-tab:focus-visible {
+	outline: 2px solid var(--pink-dark, #986972);
+	outline-offset: 4px;
+}
+.retreat-page .retreat-program-days.is-tabbed {
+	border-top: 0;
+}
+.retreat-page .retreat-program-days.is-tabbed .retreat-program-day {
+	border: 0;
+	padding-top: 26px;
+}
+.retreat-page .retreat-program-days.is-tabbed .retreat-day-heading {
+	display: none;
+}
+.retreat-page .retreat-program-day:focus-visible {
+	outline: 2px solid var(--pink-dark, #986972);
+	outline-offset: 6px;
+}
+/* Desktop: dagens tittel og ingress til venstre, timeplanen til høyre. */
+@media (min-width: 1021px) {
+	.retreat-page .retreat-program-days.is-tabbed .retreat-program-day {
+		display: grid;
+		grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+		grid-template-rows: auto auto auto 1fr;
+		column-gap: clamp(40px, 6vw, 96px);
+		align-content: start;
+	}
+	.retreat-page
+		.retreat-program-days.is-tabbed
+		.retreat-program-day
+		> :not(.retreat-agenda) {
+		grid-column: 1;
+	}
+	.retreat-page .retreat-program-days.is-tabbed .retreat-agenda {
+		grid-column: 2;
+		grid-row: 1 / -1;
+		margin-top: 0;
+	}
+	.retreat-page
+		.retreat-program-days.is-tabbed
+		.retreat-agenda
+		+ .retreat-day-note {
+		border-top: 0;
+		padding-top: 0;
+		margin-top: 6px;
+	}
+}
+
+/* Type over tittelen (FOREDRAG, TRENING …) og undertittel etter tankestreken. */
+.retreat-page .agenda-type {
+	display: block;
+	margin-bottom: 3px;
+	font-size: var(--type-label);
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+	color: var(--ink-mauve);
+}
+.retreat-page .agenda-sub {
+	display: block;
+	margin-top: 1px;
+	font-size: var(--type-small);
+	line-height: 1.45;
+	color: var(--ink-stone, #6b5f59);
+}
+/* Måltider og pauser: lysere og kortere linjer, så blikket finner innholdet. */
+.retreat-page .agenda-break .agenda-row {
+	padding-block: 7px;
+}
+.retreat-page .agenda-break .agenda-title {
+	font-size: var(--type-small);
+	color: var(--brown-soft);
+}
+.retreat-page .agenda-break .agenda-time {
+	opacity: 0.85;
+}
+/* Telefon: tid og type på samme linje («08.30–09.00 · TRENING»), tittel under. */
+@media (max-width: 479px) {
+	.retreat-page .agenda-row {
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 12px;
+		row-gap: 2px;
+	}
+	.retreat-page .agenda-row .agenda-text {
+		display: contents;
+	}
+	.retreat-page .agenda-row .agenda-type {
+		grid-column: 2;
+		grid-row: 1;
+		margin: 0;
+		align-self: baseline;
+	}
+	.retreat-page .agenda-row .agenda-title,
+	.retreat-page .agenda-row .agenda-sub,
+	.retreat-page .agenda-row .agenda-meta {
+		grid-column: 1 / -1;
+	}
+	.retreat-page .agenda-break .agenda-row {
+		grid-template-columns: 6.6em minmax(0, 1fr);
+	}
+	.retreat-page .agenda-break .agenda-row .agenda-title {
+		grid-column: 2;
+		grid-row: 1;
+	}
+}
+/* Nettbrett og mindre: alt i én kolonne, fanene over timeplanen. */
+@media (max-width: 1020px) {
+	.retreat-page .retreat-program-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.retreat-page .retreat-program-intro,
+	.retreat-page .retreat-program-tabs,
+	.retreat-page .retreat-program-days {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Fanene står fast øverst mens man blar gjennom programmet (09.12.2026). */
+.retreat-page .retreat-program-days.is-tabbed > .retreat-program-tabs {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	padding-top: 14px;
+	background: var(--milk);
+	box-shadow: 0 1px 0 var(--line);
+}
+
+/* Åpen post (09.12.2026): bakgrunnen dekker hele raden fra linje til linje,
+   og bredden er den samme åpen og lukket. Listen er trukket 12px ut på
+   hver side, og radene har 12px luft inni, så teksten står der den sto.
+   Fargen skifter med klassen .is-open (settes av js/retreat-faq.js med en
+   gang man klikker), så den toner inn og ut sammen med animasjonen. */
+.retreat-page .retreat-agenda {
+	margin-inline: -12px;
+}
+.retreat-page .agenda-item {
+	transition: background-color 0.42s cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+.retreat-page .agenda-row {
+	padding-inline: 12px;
+}
+.retreat-page .agenda-item details > summary {
+	padding-right: 44px;
+}
+.retreat-page .agenda-item details > summary::after {
+	right: 16px;
+}
+.retreat-page .agenda-item.is-open {
+	background: color-mix(in srgb, var(--sand-pale) 20%, transparent);
+}
+.retreat-page .agenda-item details.is-open > summary::after {
+	transform: rotate(45deg);
+	color: var(--ink-mauve);
+}
+.retreat-page .agenda-item details:not(.is-open) > summary::after {
+	transform: none;
+	color: var(--brown-soft);
+}
+.retreat-page .agenda-item details .agenda-title {
+	transition: color 0.42s ease;
+}
+.retreat-page .agenda-item details.is-open .agenda-title {
+	color: var(--ink-mauve);
+}
+.retreat-page .retreat-program-day .agenda-item details .agenda-more p,
+.retreat-page .agenda-item details .agenda-more li {
+	color: var(--ink-deep);
+}
+.retreat-page .agenda-item details .agenda-more {
+	margin: 0 44px 0 calc(6.6em + 28px);
+	padding: 0 0 14px 14px;
+	border-left: 2px solid color-mix(in srgb, var(--ink-mauve) 70%, transparent);
+}
+.retreat-page .agenda-item details .agenda-more > :last-child {
+	margin-bottom: 0;
+}
+.retreat-page .agenda-item details .agenda-more::after {
+	content: "";
+	display: block;
+	height: 14px;
+}
+@media (max-width: 479px) {
+	.retreat-page .agenda-item details .agenda-more {
+		margin: 0 12px;
+	}
+}
