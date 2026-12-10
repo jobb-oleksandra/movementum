@@ -320,3 +320,59 @@ h1,
 h2 {
 	overflow-wrap: break-word;
 }
+
+/* Innstillinger i samtykkebanneret (10.12.2026): video og markedsføring hver for seg. */
+.consent-settings {
+	display: grid;
+	gap: 10px;
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--line, rgba(79, 62, 58, 0.21));
+}
+.consent-option {
+	display: grid;
+	grid-template-columns: 22px minmax(0, 1fr);
+	gap: 10px;
+	align-items: start;
+	cursor: pointer;
+	font-size: var(--type-small, 15px);
+	line-height: 1.5;
+	color: var(--brown-soft, #675a55);
+}
+.consent-option input {
+	width: 18px;
+	height: 18px;
+	margin: 3px 0 0;
+	accent-color: var(--brown, #4f3e3a);
+	cursor: pointer;
+}
+.consent-option input:disabled {
+	cursor: default;
+}
+.consent-option strong {
+	display: block;
+	font-weight: 600;
+	color: var(--ink-deep, #493834);
+}
+.consent-actions {
+	flex-wrap: wrap;
+}
+.consent-button-text {
+	min-width: 0;
+	border-color: transparent;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.consent-button-text:hover,
+.consent-button-text:focus-visible {
+	border-color: var(--brown, #4f3e3a);
+}
+@media (min-width: 760px) {
+	.consent-inner {
+		align-items: flex-end;
+	}
+	.consent-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
