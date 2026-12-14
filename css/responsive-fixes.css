@@ -481,3 +481,48 @@
 		margin: 0 12px;
 	}
 }
+
+/* Tynn linje øverst på forsiden (14.12.2026): én linje med lenke til programmet.
+   Ligger i flyten over headeren, dekker ingenting og følger ikke med når man scroller. */
+.announcement-bar {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	min-height: 38px;
+	padding: 8px var(--gutter, 20px);
+	background: var(--brown, #4f3e3a);
+	color: var(--cream, #f8f5f3);
+	font-size: var(--type-label, 12px);
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
+}
+.announcement-bar strong {
+	font-weight: 500;
+}
+.announcement-bar-extra {
+	opacity: 0.85;
+}
+.announcement-bar-link {
+	white-space: nowrap;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-color: rgba(248, 245, 243, 0.5);
+	transition: text-decoration-color 0.25s ease;
+}
+.announcement-bar:hover .announcement-bar-link,
+.announcement-bar:focus-visible .announcement-bar-link {
+	text-decoration-color: currentColor;
+}
+.announcement-bar:focus-visible {
+	outline: 2px solid var(--pink-dark, #986972);
+	outline-offset: -4px;
+}
+@media (max-width: 599px) {
+	.announcement-bar-extra {
+		display: none;
+	}
+}
