@@ -526,3 +526,139 @@
 		display: none;
 	}
 }
+
+/* Kort oversikt over retreatet rett under første skjerm (14.12.2026). */
+.retreat-page .retreat-keyfacts {
+	background: var(--milk, #fbfaf7);
+	border-bottom: 1px solid var(--line);
+	padding: clamp(28px, 3.5vw, 44px) 0;
+}
+.retreat-page .retreat-keyfacts-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 18px clamp(28px, 4vw, 64px);
+	align-items: center;
+}
+.retreat-page .retreat-keyfacts-list {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px clamp(18px, 2.5vw, 36px);
+	margin: 0;
+}
+.retreat-page .retreat-keyfacts-list dt {
+	margin-bottom: 6px;
+	font-size: var(--type-label);
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+	color: var(--ink-clay);
+}
+.retreat-page .retreat-keyfacts-list dd {
+	margin: 0;
+	font-size: var(--type-copy);
+	font-weight: 500;
+	line-height: 1.35;
+	color: var(--ink-deep);
+}
+.retreat-page .retreat-keyfacts-list dd small {
+	display: block;
+	margin-top: 4px;
+	font-size: var(--type-small);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--brown-soft);
+}
+.retreat-page .retreat-keyfacts-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+.retreat-page .retreat-keyfacts-buy {
+	background: var(--brown);
+	color: var(--cream);
+	border: 1px solid var(--brown);
+	white-space: nowrap;
+}
+.retreat-page .retreat-keyfacts-buy:hover,
+.retreat-page .retreat-keyfacts-buy:focus-visible {
+	background: var(--ink-deep);
+	color: var(--cream);
+}
+.retreat-page .retreat-keyfacts-note {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--line);
+	font-size: var(--type-small);
+	color: var(--brown-soft);
+}
+@media (max-width: 1020px) {
+	.retreat-page .retreat-keyfacts-inner {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.retreat-page .retreat-keyfacts-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.retreat-page .retreat-keyfacts-actions {
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: 22px;
+	}
+}
+@media (max-width: 479px) {
+	/* To og to på telefon, så blokken ikke blir for høy. */
+	.retreat-page .retreat-keyfacts-list {
+		gap: 16px 18px;
+	}
+	.retreat-page .retreat-keyfacts-list dd {
+		font-size: var(--type-small);
+	}
+	.retreat-page .retreat-keyfacts-actions {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: center;
+	}
+	.retreat-page .retreat-keyfacts-actions .text-link {
+		align-self: center;
+	}
+}
+
+/* Kjøpsknapp etter programmet. */
+.retreat-page .retreat-program-cta {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 32px;
+	padding: 22px clamp(20px, 3vw, 36px);
+	background: color-mix(in srgb, var(--sand-pale) 45%, transparent);
+}
+/* Mellomting (14.12.2026): svak sandtone i bakgrunnen og en mykere brun knapp,
+   tydelig nok til å bli sett, men uten den sterke kontrasten. */
+.retreat-page .retreat-program-cta .retreat-keyfacts-buy {
+	background: var(--brown-soft);
+	color: var(--cream);
+	border: 1px solid var(--brown-soft);
+}
+.retreat-page .retreat-program-cta .retreat-keyfacts-buy:hover,
+.retreat-page .retreat-program-cta .retreat-keyfacts-buy:focus-visible {
+	background: var(--brown);
+	color: var(--cream);
+}
+.retreat-page .retreat-program-cta-text {
+	margin: 0;
+	max-width: 620px;
+	font-size: var(--type-copy);
+	line-height: 1.6;
+	color: var(--brown-soft);
+}
+.retreat-page .retreat-program-cta-text strong {
+	font-weight: 500;
+	color: var(--ink-deep);
+}
+@media (max-width: 479px) {
+	.retreat-page .retreat-program-cta .button {
+		width: 100%;
+	}
+}
